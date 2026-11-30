@@ -1,6 +1,7 @@
 package com.mirellageri.artfolio.data
 
 import android.content.Context
+import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.util.Log
 import com.mirellageri.artfolio.utils.DatabaseManager
@@ -38,5 +39,41 @@ class UserDAO(val context: Context) {
             closeDB()
         }
         return isValid
+    }
+    private fun readFromCursor(cursor: Cursor): User {
+        val id = cursor.getInt(cursor.getColumnIndexOrThrow(User.COLUMN_ID))
+        val name = cursor.getString(cursor.getColumnIndexOrThrow(User.COLUMN_USER_NAME))
+        val password = cursor.getString(cursor.getColumnIndexOrThrow(User.COLUMN_PASSWORD))
+        val email = cursor.getString(cursor.getColumnIndexOrThrow(User.COLUMN_EMAIL))
+        return User(id, name,password,email)
+    }
+    fun find(id: Int): User? {
+        var user: User? = null
+        val projection = arrayOf(User.COLUMN_ID, User.COLUMN_USER_NAME,User.COLUMN_PASSWORD, User.COLUMN_EMAIL)
+        val selection = "${User.COLUMN_ID} = ?"
+        val selectionArgs = arrayOf(id.toString())
+        val sortOrder = null
+
+        try {
+            openDB()
+            val cursor = db.query(
+                User.TABLE_NAME,
+                projection,
+                selection,
+                selectionArgs,
+                null,
+                null,
+                sortOrder
+            )
+            if (cursor.moveToNext()) {
+                user = readFromCursor(cursor)
+            }
+            cursor.close()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        } finally {
+            closeDB()
+        }
+        return user
     }
 }

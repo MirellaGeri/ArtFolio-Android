@@ -9,6 +9,7 @@ import com.mirellageri.artfolio.utils.DatabaseManager
 
 class ProjectDAO(val context : Context) {
     val categoryDAO = CategoryDAO(context)
+    val userDAO = UserDAO(context)
     lateinit var db : SQLiteDatabase
     fun openDB(){
         db = DatabaseManager(context).writableDatabase
@@ -32,6 +33,7 @@ class ProjectDAO(val context : Context) {
         values.put(Project.COLUMN_START_DATE,project.startDate)
         values.put(Project.COLUMN_END_DATE,project.endDate)
         values.put(Project.COLUMN_TOOLS,project.tools)
+        values.put(Project.COLUMN_USER_ID,project.user.id)
         return values
     }
     fun insert(project : Project){
@@ -64,6 +66,7 @@ class ProjectDAO(val context : Context) {
         val categoryId = cursor.getInt(cursor.getColumnIndexOrThrow(Project.COLUMN_CATEGORY))
         val description = cursor.getString(cursor.getColumnIndexOrThrow(Project.COLUMN_DESCRIPTION))
         val imageUrl = cursor.getString(cursor.getColumnIndexOrThrow(Project.COLUMN_IMAGE_URL))
+        val userId  = cursor.getInt(cursor.getColumnIndexOrThrow(Project.COLUMN_USER_ID))
 
         val startDateIdx = cursor.getColumnIndex(Project.COLUMN_START_DATE)
         val startDate = if (startDateIdx != -1 && !cursor.isNull(startDateIdx)) {
@@ -79,12 +82,9 @@ class ProjectDAO(val context : Context) {
         val tools = if (toolsIdx != -1 && !cursor.isNull(toolsIdx)) {
             cursor.getString(toolsIdx)
         } else ""
-
-        //val startDate = cursor.getString(cursor.getColumnIndexOrThrow(Project.COLUMN_START_DATE))
-        //val endDate = cursor.getString(cursor.getColumnIndexOrThrow(Project.COLUMN_END_DATE))
-        //val tools = cursor.getString(cursor.getColumnIndexOrThrow(Project.COLUMN_TOOLS))
+        val user = userDAO.find(userId)!!
         val category = categoryDAO.find(categoryId)!!
-        return Project(id,title,category,description,imageUrl,startDate,endDate,tools)
+        return Project(id,title,category,description,imageUrl,startDate,endDate,tools,user)
     }
     fun findAll(): List<Project> {
         return findAllBy(null)

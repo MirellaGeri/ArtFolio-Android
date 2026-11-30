@@ -25,6 +25,7 @@ import com.bumptech.glide.Glide
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.mirellageri.artfolio.data.Category
 import com.mirellageri.artfolio.data.CategoryDAO
+import com.mirellageri.artfolio.data.UserDAO
 import java.io.File
 import java.io.FileOutputStream
 import java.io.InputStream
@@ -40,6 +41,7 @@ class AddProjectActivity : AppCompatActivity() {
     lateinit var projectDAO: ProjectDAO
     lateinit var category: Category
     lateinit var categoryDAO: CategoryDAO
+    lateinit var userDAO: UserDAO
     lateinit var listCategory : MutableList<Category>
     private lateinit var listCategoryNames: MutableList<String>
     lateinit var adapterCategory: ArrayAdapter<String>
@@ -70,6 +72,8 @@ class AddProjectActivity : AppCompatActivity() {
         //inicializar DAOs
         categoryDAO = CategoryDAO(this)
         projectDAO = ProjectDAO(this)
+        userDAO = UserDAO(this)
+
         val id = intent.getIntExtra("PROJECT_ID", -1)
         //category = categoryDAO.find(categoryId)!!
         if (id != -1) {
@@ -96,7 +100,8 @@ class AddProjectActivity : AppCompatActivity() {
         } else {
            // Crear
             category = Category(-1,"")
-            project = Project(-1,"",category,"","","","","")
+            val user = userDAO.find(1)
+            project = Project(-1,"",category,"","","","","",user!!)
            supportActionBar?.title = getString(R.string.new_project)
         }
 

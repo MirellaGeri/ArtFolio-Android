@@ -174,7 +174,7 @@
         android:id="@+id/bottomBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@color/md_theme_background"
         android:orientation="horizontal"
         android:paddingHorizontal="32dp"
         android:paddingVertical="16dp"

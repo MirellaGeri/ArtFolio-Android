@@ -13,7 +13,7 @@ class DatabaseManager(context : Context): SQLiteOpenHelper(context,DATABASE_NAME
         db.execSQL(Category.SQL_CREATE_TABLE)
         db.execSQL(Project.SQL_CREATE_TABLE)
         db.execSQL(User.SQL_CREATE_TABLE)
-        db.execSQL("INSERT INTO ${User.TABLE_NAME} (${User.COLUMN_USER_NAME}, ${User.COLUMN_PASSWORD}) VALUES ('admin', '1234')")
+        db.execSQL("INSERT INTO ${User.TABLE_NAME} (${User.COLUMN_USER_NAME}, ${User.COLUMN_PASSWORD},${User.COLUMN_EMAIL}) VALUES ('admin', '1234','user@gmial.com')")
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -28,6 +28,6 @@ class DatabaseManager(context : Context): SQLiteOpenHelper(context,DATABASE_NAME
 
     companion object{
         const val DATABASE_NAME = "portfolio.db"
-        const val DATA_VERSION = 1
+        const val DATA_VERSION = 3
     }
 }
